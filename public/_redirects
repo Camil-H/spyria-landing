@@ -2,5 +2,9 @@
 /docs/install/cloud.md /docs/install 301
 /docs/install/machines /docs/machines 301
 /docs/install/machines.md /docs/machines.md 301
-/docs/install/who-can-join /docs/who-can-join 301
-/docs/install/who-can-join.md /docs/who-can-join.md 301
+/docs/install/who-can-join /docs/install/operations#account-providers 301
+/docs/install/who-can-join.md /docs/install/operations.md 301
+/docs/who-can-join /docs/install/operations#account-providers 301
+/docs/who-can-join.md /docs/install/operations.md 301
+/docs/administration /docs/agents 301
+/docs/administration.md /docs/agents.md 301

@@ -31,8 +31,6 @@ export const docsSections: DocsSection[] = [
       { docsPath: 'features/agents.md', route: '/docs/agents' },
       { docsPath: 'features/machines.md', route: '/docs/machines' },
       { docsPath: 'features/dev-mode.md', route: '/docs/dev-mode' },
-      { docsPath: 'features/admin.md', route: '/docs/administration' },
-      { docsPath: 'guides/who-can-join.md', route: '/docs/who-can-join' },
     ],
   },
 ]
