@@ -19,8 +19,8 @@ describe('rewriteDocsHref', () => {
 
   test.each([
     ['../features/machines.md#removing-a-host', '/docs/machines#removing-a-host'],
-    ['../features/admin.md#roles', '/docs/administration#roles'],
-    ['./who-can-join.md', '/docs/who-can-join'],
+    ['../features/agents.md#budgets-and-usage', '/docs/agents#budgets-and-usage'],
+    ['../features/dev-mode.md#quality-gates', '/docs/dev-mode#quality-gates'],
   ])('from an install guide, the Using Spyria page %s becomes the site page %s', (href, expected) => {
     expect(rewrite(href)).toBe(expected)
   })
