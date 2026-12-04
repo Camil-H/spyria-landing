@@ -101,10 +101,12 @@ test('As a workspace member, I find the Using Spyria pages after the install pag
   await expect(sidebar.getByRole('link', { name: 'Agents', exact: true })).toHaveAttribute('aria-current', 'page')
 })
 
-test('As a reader with an old link, I land on the page that moved from Install to Using Spyria', async ({ page }) => {
+test('As a reader with an old link, I land on the page that now covers it', async ({ page }) => {
   const movedRoutes: [string, string][] = [
     ['/docs/install/machines', '/docs/machines'],
-    ['/docs/install/who-can-join', '/docs/who-can-join'],
+    ['/docs/install/who-can-join', '/docs/install/operations#account-providers'],
+    ['/docs/who-can-join', '/docs/install/operations#account-providers'],
+    ['/docs/administration', '/docs/agents'],
   ]
   for (const [oldRoute, newRoute] of movedRoutes) {
     await page.goto(oldRoute)
@@ -203,7 +205,7 @@ test('As a crawler, I find every docs page in sitemap.xml and llms.txt, none wit
 
 test('As a coding agent, I read a docs page as Markdown with absolute links', async ({ request }) => {
   const markdown = await (await request.get('/docs/machines.md')).text()
-  expect(markdown).toContain(`](${siteOrigin}/docs/agents#agent-chats)`)
+  expect(markdown).toContain(`](${siteOrigin}/docs/install/operations#removing-a-runtime-host)`)
   expect(markdown).not.toMatch(/\]\(\.\.?\//)
 })
 
