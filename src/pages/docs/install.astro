@@ -1,6 +1,6 @@
 ---
 import { installOverviewRoute } from '../../docs/routes'
-import Docs, { type DocsSection } from '../../layouts/Docs.astro'
+import Docs from '../../layouts/Docs.astro'
 
 const description =
   'Choose where to run Spyria: on a laptop to try it, on a server for your team, or on a cloud. Every option installs the same product.'
@@ -44,13 +44,9 @@ const installOptions = [
 
 const oneStepInstall = { slug: 'the-one-step-install', text: 'The one-step install' }
 
-const sections: DocsSection[] = [
-  ...installOptions.map((option) => ({ slug: option.slug, text: option.title })),
-  oneStepInstall,
-]
 ---
 
-<Docs route={installOverviewRoute} title="Install Spyria" sections={sections} description={description}>
+<Docs route={installOverviewRoute} title="Install Spyria" sections={[]} description={description}>
   <h1>Install Spyria</h1>
 
   <div class="install-options">

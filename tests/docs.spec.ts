@@ -115,6 +115,16 @@ test('As a reader with an old link, I land on the page that now covers it', asyn
   }
 })
 
+test('As a reader of the install overview, I see its options on the page itself, not again under Overview in the sidebar', async ({
+  page,
+}) => {
+  await page.goto('/docs/install')
+  const sidebar = page.getByRole('navigation', { name: 'Docs' })
+  await expect(sidebar.getByRole('link', { name: 'Overview' })).toHaveAttribute('aria-current', 'page')
+  await expect(sidebar.getByRole('list', { name: 'On this page' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { level: 2, name: 'Test locally' })).toBeVisible()
+})
+
 test('As a reader of the manual install, I find it after the cloud guides and jump to one of its sections from the sidebar', async ({
   page,
 }) => {
@@ -137,11 +147,11 @@ test('As a reader of an install guide, I follow a link to a decision and land on
   await page.goto('/docs/install/manual-install')
   const decisionLink = page
     .getByRole('article')
-    .locator('a[href*="/docs/decisions/0028-generic-oidc-must-confirm-addresses"]')
+    .locator('a[href*="/docs/decisions/0042-generic-oidc-trusts-an-unstated-confirmation"]')
     .first()
   await expect(decisionLink).toHaveAttribute(
     'href',
-    `https://github.com/Camil-H/spyria/blob/${productRef}/docs/decisions/0028-generic-oidc-must-confirm-addresses.md`,
+    `https://github.com/Camil-H/spyria/blob/${productRef}/docs/decisions/0042-generic-oidc-trusts-an-unstated-confirmation.md`,
   )
 })
 
