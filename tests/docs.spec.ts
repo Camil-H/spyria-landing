@@ -24,17 +24,14 @@ test('As a visitor on Home, I follow "Install Spyria", see the three options and
     .getByRole('link')
     .click()
   await expect(page).toHaveURL(/\/docs\/install\/one-machine$/)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Install on one machine')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Install on your own machine')
   await expect(page.getByRole('article')).toContainText('curl -fsSL https://spyria.dev/install | sh')
 })
 
 test("As a visitor, I open each option's guide from /docs/install and each guide loads", async ({ page }) => {
   const guidesByOption = {
-    'Test locally': [{ link: 'One-machine install', heading: 'Install on one machine' }],
-    'On a server': [
-      { link: 'One-machine install', heading: 'Install on one machine' },
-      { link: 'Manual install', heading: 'Manual install' },
-    ],
+    'Test locally': [{ link: 'Install on your own machine', heading: 'Install on your own machine' }],
+    'On a server': [{ link: 'Install on your own machine', heading: 'Install on your own machine' }],
     'On a cloud': [
       { link: 'AWS', heading: 'Install on AWS' },
       { link: 'Azure', heading: 'Install on Azure' },
@@ -78,7 +75,10 @@ test('As a reader of the install guide, I move to the AWS guide and then to trou
 }) => {
   await page.goto('/docs/install/one-machine')
   const sidebar = page.getByRole('navigation', { name: 'Docs' })
-  await expect(sidebar.getByRole('link', { name: 'Install on one machine' })).toHaveAttribute('aria-current', 'page')
+  await expect(sidebar.getByRole('link', { name: 'Install on your own machine' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
   await sidebar.getByRole('link', { name: 'Install on AWS' }).click()
   await expect(page).toHaveURL(/\/docs\/install\/aws$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Install on AWS')
@@ -125,26 +125,26 @@ test('As a reader of the install overview, I see its options on the page itself,
   await expect(page.getByRole('heading', { level: 2, name: 'Test locally' })).toBeVisible()
 })
 
-test('As a reader of the manual install, I find it after the cloud guides and jump to one of its sections from the sidebar', async ({
+test('As a reader of the install on my own machine, I find it first among the guides and jump to one of its sections from the sidebar', async ({
   page,
 }) => {
-  await page.goto('/docs/install/manual-install')
+  await page.goto('/docs/install/one-machine')
   const sidebar = page.getByRole('navigation', { name: 'Docs' })
   const pageRoutes = await sidebar
     .locator('a:not([href^="#"])')
     .evaluateAll((links) => links.map((link) => link.getAttribute('href')))
-  expect(pageRoutes.indexOf('/docs/install/manual-install')).toBe(pageRoutes.indexOf('/docs/install/google-cloud') + 1)
+  expect(pageRoutes.indexOf('/docs/install/one-machine')).toBe(pageRoutes.indexOf('/docs/install') + 1)
   const sections = sidebar.getByRole('list', { name: 'On this page' })
   await expect(sections).toHaveCount(1)
-  await sections.getByRole('link', { name: 'Upgrading' }).click()
-  await expect(page).toHaveURL(/\/docs\/install\/manual-install#upgrading$/)
-  await expect(page.getByRole('heading', { level: 2, name: 'Upgrading' })).toBeInViewport()
+  await sections.getByRole('link', { name: 'Upgrades' }).click()
+  await expect(page).toHaveURL(/\/docs\/install\/one-machine#upgrades$/)
+  await expect(page.getByRole('heading', { level: 2, name: 'Upgrades' })).toBeInViewport()
 })
 
 test('As a reader of an install guide, I follow a link to a decision and land on that file on GitHub at the synced commit', async ({
   page,
 }) => {
-  await page.goto('/docs/install/manual-install')
+  await page.goto('/docs/install/one-machine')
   const decisionLink = page
     .getByRole('article')
     .locator('a[href*="/docs/decisions/0042-generic-oidc-trusts-an-unstated-confirmation"]')

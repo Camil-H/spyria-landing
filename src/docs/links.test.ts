@@ -12,7 +12,7 @@ describe('rewriteDocsHref', () => {
   test.each([
     ['./cloud-aws.md', '/docs/install/aws'],
     ['troubleshooting.md#the-setup-link', '/docs/install/troubleshooting#the-setup-link'],
-    ['./self-hosting.md#other-machines', '/docs/install/manual-install#other-machines'],
+    ['./operations.md#backups', '/docs/install/operations#backups'],
   ])('from an install guide, the install guide %s becomes the site page %s', (href, expected) => {
     expect(rewrite(href)).toBe(expected)
   })
