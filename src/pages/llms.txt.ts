@@ -9,7 +9,7 @@ const summary =
   "Each agent chat gets its own runtime container on a machine the team runs, on the prompting member's own model key; " +
   "Claude Code and Codex run on a member's own laptop with their own subscription. The chat owner opens pull requests under their own GitHub account. " +
   "One Docker Compose file runs it, and people sign in through the organization's own identity provider. " +
-  'Spyria is source available under the Business Source License 1.1: free in production for organizations with up to 10 members, ' +
+  'Spyria is source available under the Business Source License 1.1: free in production for organizations under USD 1 million in yearly revenue or with fewer than 5 employees, ' +
   'and each version becomes Apache 2.0 two years after its release.'
 
 const productDocsOnGitHub = [
