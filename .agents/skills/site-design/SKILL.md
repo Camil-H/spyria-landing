@@ -6,7 +6,7 @@ description: "Visual and copy rules for spyria.dev: type faces and named text st
 
 # Site design
 
-spyria.dev is editorial and type-led, written for engineering leads who would self-host Spyria. It is not a sales page: no single-CTA funnel, no testimonials, no FAQ for objection handling. When a rule here conflicts with a framework default, this file wins. When the human's explicit request conflicts with a rule, the human wins.
+spyria.dev is editorial and type-led, written for engineering leads choosing a workspace for their team and its agents. It is not a sales page: no single-CTA funnel, no testimonials, no FAQ for objection handling. When a rule here conflicts with a framework default, this file wins. When the human's explicit request conflicts with a rule, the human wins.
 
 ## Type
 

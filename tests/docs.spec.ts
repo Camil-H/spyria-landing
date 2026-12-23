@@ -1,63 +1,24 @@
-import { readFileSync } from 'node:fs'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { docsPages, installOverviewRoute } from '../src/docs/routes'
+import { docsHomeRoute, docsPages } from '../src/docs/routes'
 
 const siteOrigin = 'https://spyria.dev'
-const docsPageRoutes = docsPages.map(({ route }) => route)
-const docsRoutes = [installOverviewRoute, ...docsPageRoutes]
-const productRef = readFileSync(new URL('../product.ref', import.meta.url), 'utf8').trim()
+const docsRoutes = docsPages.map(({ route }) => route)
 
-test('As a visitor on Home, I follow "Install Spyria", see the three options and open the guide to test locally', async ({
-  page,
-}) => {
+test('As a workspace member on Home, I follow Docs and land on the first Using Spyria page', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('link', { name: 'Install Spyria' }).click()
-  await expect(page).toHaveURL(/\/docs\/install$/)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Install Spyria')
-  const article = page.getByRole('article')
-  for (const option of ['Test locally', 'On a server', 'On a cloud'])
-    await expect(article.getByRole('heading', { level: 2, name: option })).toBeVisible()
-  await expect(article).toContainText('curl -fsSL https://spyria.dev/install | sh')
-  await article
-    .locator('section', { has: page.getByRole('heading', { name: 'Test locally' }) })
-    .getByRole('link')
-    .click()
-  await expect(page).toHaveURL(/\/docs\/install\/one-machine$/)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Install on your own machine')
-  await expect(page.getByRole('article')).toContainText('curl -fsSL https://spyria.dev/install | sh')
-})
-
-test("As a visitor, I open each option's guide from /docs/install and each guide loads", async ({ page }) => {
-  const guidesByOption = {
-    'Test locally': [{ link: 'Install on your own machine', heading: 'Install on your own machine' }],
-    'On a server': [{ link: 'Install on your own machine', heading: 'Install on your own machine' }],
-    'On a cloud': [
-      { link: 'AWS', heading: 'Install on AWS' },
-      { link: 'Azure', heading: 'Install on Azure' },
-      { link: 'Google Cloud', heading: 'Install on Google Cloud' },
-    ],
-  }
-  for (const [option, guides] of Object.entries(guidesByOption)) {
-    for (const { link, heading } of guides) {
-      await page.goto('/docs/install')
-      await page
-        .getByRole('article')
-        .locator('section', { has: page.getByRole('heading', { name: option }) })
-        .getByRole('link', { name: link })
-        .click()
-      await expect(page.getByRole('heading', { level: 1 }), `${option} → ${link}`).toHaveText(heading)
-    }
-  }
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Docs', exact: true }).click()
+  await expect(page).toHaveURL(new RegExp(`${docsHomeRoute}$`))
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Chats and sharing')
 })
 
 test('As a reader, I find Docs in the navigation of every page and it marks every docs page as current', async ({
   page,
 }) => {
-  for (const route of ['/', '/a-page-that-does-not-exist', ...docsRoutes]) {
+  for (const route of ['/', '/pricing', '/a-page-that-does-not-exist', ...docsRoutes]) {
     await page.goto(route)
     const docsLink = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Docs', exact: true })
-    await expect(docsLink, route).toHaveAttribute('href', '/docs/install')
+    await expect(docsLink, route).toHaveAttribute('href', docsHomeRoute)
     if (route.startsWith('/docs/')) await expect(docsLink, route).toHaveAttribute('aria-current', 'page')
     else await expect(docsLink, route).not.toHaveAttribute('aria-current')
   }
@@ -70,32 +31,15 @@ test('As an operator, I fetch /install and get the shell script as plain text', 
   expect((await response.text()).startsWith('#!/bin/sh\n')).toBe(true)
 })
 
-test('As a reader of the install guide, I move to the AWS guide and then to troubleshooting through the sidebar', async ({
+test('As a workspace member, I find only the Using Spyria pages in the sidebar and open Agents from it', async ({
   page,
 }) => {
-  await page.goto('/docs/install/one-machine')
-  const sidebar = page.getByRole('navigation', { name: 'Docs' })
-  await expect(sidebar.getByRole('link', { name: 'Install on your own machine' })).toHaveAttribute(
-    'aria-current',
-    'page',
-  )
-  await sidebar.getByRole('link', { name: 'Install on AWS' }).click()
-  await expect(page).toHaveURL(/\/docs\/install\/aws$/)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Install on AWS')
-  await sidebar.getByRole('link', { name: 'Troubleshooting' }).click()
-  await expect(page).toHaveURL(/\/docs\/install\/troubleshooting$/)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Troubleshooting')
-})
-
-test('As a workspace member, I find the Using Spyria pages after the install pages and open Agents from the sidebar', async ({
-  page,
-}) => {
-  await page.goto('/docs/install')
+  await page.goto(docsHomeRoute)
   const sidebar = page.getByRole('navigation', { name: 'Docs' })
   const sectionTitles = await sidebar.locator(':scope > div > p').allTextContents()
-  expect(sectionTitles).toEqual(['Install and run', 'Using Spyria'])
-  const usingSpyria = sidebar.locator('div', { has: page.getByText('Using Spyria', { exact: true }) })
-  await usingSpyria.getByRole('link', { name: 'Agents', exact: true }).click()
+  expect(sectionTitles).toEqual(['Using Spyria'])
+  await expect(sidebar.locator('a[href^="/docs/install"]')).toHaveCount(0)
+  await sidebar.getByRole('link', { name: 'Agents', exact: true }).click()
   await expect(page).toHaveURL(/\/docs\/agents$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Agents')
   await expect(sidebar.getByRole('link', { name: 'Agents', exact: true })).toHaveAttribute('aria-current', 'page')
@@ -104,9 +48,12 @@ test('As a workspace member, I find the Using Spyria pages after the install pag
 test('As a reader with an old link, I land on the page that now covers it', async ({ page }) => {
   const movedRoutes: [string, string][] = [
     ['/docs/install/machines', '/docs/machines'],
-    ['/docs/install/who-can-join', '/docs/install/operations#account-providers'],
-    ['/docs/who-can-join', '/docs/install/operations#account-providers'],
     ['/docs/administration', '/docs/agents'],
+    ['/docs/install', '/pricing'],
+    ['/docs/install/one-machine', '/pricing'],
+    ['/docs/install/aws', '/pricing'],
+    ['/docs/install/who-can-join', '/pricing'],
+    ['/docs/who-can-join', '/pricing'],
   ]
   for (const [oldRoute, newRoute] of movedRoutes) {
     await page.goto(oldRoute)
@@ -115,44 +62,26 @@ test('As a reader with an old link, I land on the page that now covers it', asyn
   }
 })
 
-test('As a reader of the install overview, I see its options on the page itself, not again under Overview in the sidebar', async ({
-  page,
-}) => {
-  await page.goto('/docs/install')
-  const sidebar = page.getByRole('navigation', { name: 'Docs' })
-  await expect(sidebar.getByRole('link', { name: 'Overview' })).toHaveAttribute('aria-current', 'page')
-  await expect(sidebar.getByRole('list', { name: 'On this page' })).toHaveCount(0)
-  await expect(page.getByRole('heading', { level: 2, name: 'Test locally' })).toBeVisible()
-})
-
-test('As a reader of the install on my own machine, I find it first among the guides and jump to one of its sections from the sidebar', async ({
-  page,
-}) => {
-  await page.goto('/docs/install/one-machine')
-  const sidebar = page.getByRole('navigation', { name: 'Docs' })
-  const pageRoutes = await sidebar
-    .locator('a:not([href^="#"])')
-    .evaluateAll((links) => links.map((link) => link.getAttribute('href')))
-  expect(pageRoutes.indexOf('/docs/install/one-machine')).toBe(pageRoutes.indexOf('/docs/install') + 1)
-  const sections = sidebar.getByRole('list', { name: 'On this page' })
+test('As a reader of Machines, I jump to one of its sections from the sidebar', async ({ page }) => {
+  await page.goto('/docs/machines')
+  const sections = page.getByRole('navigation', { name: 'Docs' }).getByRole('list', { name: 'On this page' })
   await expect(sections).toHaveCount(1)
-  await sections.getByRole('link', { name: 'Upgrades' }).click()
-  await expect(page).toHaveURL(/\/docs\/install\/one-machine#upgrades$/)
-  await expect(page.getByRole('heading', { level: 2, name: 'Upgrades' })).toBeInViewport()
+  await sections.getByRole('link', { name: 'Removing a host' }).click()
+  await expect(page).toHaveURL(/\/docs\/machines#removing-a-host$/)
+  await expect(page.getByRole('heading', { level: 2, name: 'Removing a host' })).toBeInViewport()
 })
 
-test('As a reader of an install guide, I follow a link to a decision and land on that file on GitHub at the synced commit', async ({
-  page,
-}) => {
-  await page.goto('/docs/install/one-machine')
-  const decisionLink = page
-    .getByRole('article')
-    .locator('a[href*="/docs/decisions/0042-generic-oidc-trusts-an-unstated-confirmation"]')
-    .first()
-  await expect(decisionLink).toHaveAttribute(
-    'href',
-    `https://github.com/Camil-H/spyria/blob/${productRef}/docs/decisions/0042-generic-oidc-trusts-an-unstated-confirmation.md`,
-  )
+test('As a reader, I find no link to GitHub and no "Edit on GitHub" on any docs page', async ({ page }) => {
+  for (const route of docsRoutes) {
+    await page.goto(route)
+    await expect(page.locator('a[href*="github.com/Camil-H"]'), route).toHaveCount(0)
+    await expect(page.getByRole('link', { name: 'Edit on GitHub' }), route).toHaveCount(0)
+  }
+})
+
+test('As a reader of Machines, I see when the page last changed', async ({ page }) => {
+  await page.goto('/docs/machines')
+  await expect(page.getByRole('main').locator('footer time')).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}T/)
 })
 
 test('As a reader on a 360 px phone, I read every docs page without scrolling sideways', async ({ page }) => {
@@ -199,13 +128,12 @@ test('As a crawler, I find every docs page in sitemap.xml and llms.txt, none wit
 }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text()
   const llmsText = await (await request.get('/llms.txt')).text()
-  expect(llmsText).toContain(`(${siteOrigin}${installOverviewRoute})`)
   for (const route of docsRoutes) {
     expect(sitemap, route).toContain(`<loc>${siteOrigin}${route}</loc>`)
     await page.goto(route)
     await expect(page.locator('meta[name="robots"]'), route).toHaveCount(0)
   }
-  for (const route of docsPageRoutes) {
+  for (const route of docsRoutes) {
     expect(llmsText, route).toContain(`(${siteOrigin}${route}.md)`)
     const twin = await request.get(`${route}.md`)
     expect(twin.status(), `${route}.md`).toBe(200)
@@ -215,7 +143,8 @@ test('As a crawler, I find every docs page in sitemap.xml and llms.txt, none wit
 
 test('As a coding agent, I read a docs page as Markdown with absolute links', async ({ request }) => {
   const markdown = await (await request.get('/docs/machines.md')).text()
-  expect(markdown).toContain(`](${siteOrigin}/docs/install/operations#removing-a-runtime-host)`)
+  expect(markdown).toContain(`](${siteOrigin}/docs/agents)`)
+  expect(markdown).not.toContain('github.com/Camil-H')
   expect(markdown).not.toMatch(/\]\(\.\.?\//)
 })
 
@@ -235,7 +164,7 @@ test('As a visitor, the docs pages run within their Content-Security-Policy', as
       [],
     )
   }
-  expect((await page.request.get('/docs/install')).headers()['content-security-policy']).toContain("style-src 'self'")
+  expect((await page.request.get(docsHomeRoute)).headers()['content-security-policy']).toContain("style-src 'self'")
 })
 
 test('As a visitor, no page links to /principles and /principles shows the 404 page', async ({ page }) => {

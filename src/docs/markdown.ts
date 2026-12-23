@@ -1,27 +1,25 @@
-import { relative } from 'node:path'
+import { relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { HastPluginDefinition, MdastPluginEntry, PluginFactoryContext } from 'satteri'
 import type { ShikiTransformer } from 'shiki'
 import { renderDiagram } from './diagrams'
 import { rewriteDocsHref } from './links'
-import { productDocsDirectory } from './product'
+import { docsDirectory } from './routes'
 
 class CodeStyleError extends Error {}
 
-export function docsLinksPlugin(productRef: string): MdastPluginEntry {
-  return ({ fileURL }: PluginFactoryContext) => {
-    const fromDocsPath = fileURL && relative(productDocsDirectory, fileURLToPath(fileURL))
-    if (!fromDocsPath || fromDocsPath.startsWith('..')) return null
-    const rewrite = (url: string) => rewriteDocsHref(url, { fromDocsPath, productRef })
-    return {
-      name: 'docs-links',
-      link(node, ctx) {
-        ctx.setField(node, 'url', rewrite(node.url))
-      },
-      definition(node, ctx) {
-        ctx.setField(node, 'url', rewrite(node.url))
-      },
-    }
+export const docsLinksPlugin: MdastPluginEntry = ({ fileURL }: PluginFactoryContext) => {
+  const fromDocsPath = fileURL && relative(resolve(docsDirectory), fileURLToPath(fileURL))
+  if (!fromDocsPath || fromDocsPath.startsWith('..')) return null
+  const rewrite = (url: string) => rewriteDocsHref(url, { fromDocsPath })
+  return {
+    name: 'docs-links',
+    link(node, ctx) {
+      ctx.setField(node, 'url', rewrite(node.url))
+    },
+    definition(node, ctx) {
+      ctx.setField(node, 'url', rewrite(node.url))
+    },
   }
 }
 

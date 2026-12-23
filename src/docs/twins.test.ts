@@ -1,18 +1,13 @@
 import { expect, test } from 'bun:test'
 import { markdownTwin } from './twins'
 
-const productRef = '624b4e784cf38679d7b68336e47a8eb01eef79a2'
-const context = {
-  fromDocsPath: 'guides/install.md',
-  productRef,
-  siteOrigin: 'https://spyria.dev',
-}
+const context = { fromDocsPath: 'machines.md', siteOrigin: 'https://spyria.dev' }
 
-test('a Markdown twin keeps the source and points its links at absolute site URLs for install guides and repository URLs otherwise', () => {
+test('a Markdown twin keeps the source and points its links to docs pages at absolute site URLs', () => {
   const source = [
-    '# Install',
+    '# Machines',
     '',
-    'See [the AWS guide](./cloud-aws.md#modules), [testing](./testing.md), the [rules](../../AGENTS.md "Rules") and [Bun](https://bun.sh).',
+    'See [agents](./agents.md#budgets "Budgets"), [guests](chats-and-sharing.md) and [Docker](https://www.docker.com).',
     '',
     'Write `[not a link](./testing.md)` in code.',
     '',
@@ -20,16 +15,14 @@ test('a Markdown twin keeps the source and points its links at absolute site URL
     'echo "[also not](./testing.md)"',
     '```',
     '',
-    '[ref]: ../decisions/',
+    '[ref]: ./dev-mode.md',
     '',
   ].join('\n')
   expect(markdownTwin(source, context)).toBe(
     [
-      '# Install',
+      '# Machines',
       '',
-      'See [the AWS guide](https://spyria.dev/docs/install/aws#modules), ' +
-        `[testing](https://github.com/Camil-H/spyria/blob/${productRef}/docs/guides/testing.md), the ` +
-        `[rules](https://github.com/Camil-H/spyria/blob/${productRef}/AGENTS.md "Rules") and [Bun](https://bun.sh).`,
+      'See [agents](https://spyria.dev/docs/agents#budgets "Budgets"), [guests](https://spyria.dev/docs/chats-and-sharing) and [Docker](https://www.docker.com).',
       '',
       'Write `[not a link](./testing.md)` in code.',
       '',
@@ -37,7 +30,7 @@ test('a Markdown twin keeps the source and points its links at absolute site URL
       'echo "[also not](./testing.md)"',
       '```',
       '',
-      `[ref]: https://github.com/Camil-H/spyria/blob/${productRef}/docs/decisions/README.md`,
+      '[ref]: https://spyria.dev/docs/dev-mode',
       '',
     ].join('\n'),
   )

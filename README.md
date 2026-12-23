@@ -1,6 +1,6 @@
 # spyria-landing
 
-The site at [spyria.dev](https://spyria.dev): what [Spyria](https://github.com/Camil-H/spyria) is, how to install it and how to use it.
+The site at [spyria.dev](https://spyria.dev): what Spyria is, what it costs and how to use it.
 
 ```sh
 bun install
@@ -8,8 +8,8 @@ bun run dev
 bun run check
 ```
 
-The docs pages come from the `docs/` folder of the product repository at the commit in `product.ref`, fetched at build time from the public repository; no token is needed.
+The docs pages are the Markdown files in `src/content/docs/`.
 
 Built with Astro and Tailwind, served by Cloudflare Workers static assets. Rules for changes are in [AGENTS.md](AGENTS.md).
 
-The code is MIT licensed ([LICENSE](LICENSE)); the docs content comes from the product repository and stays under its licence.
+The code is MIT licensed ([LICENSE](LICENSE)); the docs content in `src/content/docs/` and `src/install.sh` come from Spyria and are not covered by it.

@@ -1,5 +1,5 @@
 import { getEntry } from 'astro:content'
-import { type DocsPage, docsSections, installOverviewRoute } from './routes'
+import { type DocsPage, docsSections } from './routes'
 
 export interface DocsLink {
   label: string
@@ -9,13 +9,6 @@ export interface DocsLink {
 export interface DocsLinkGroup {
   title: string
   links: DocsLink[]
-}
-
-export async function loadDocsLinkGroups(): Promise<DocsLinkGroup[]> {
-  const overview = { label: 'Overview', route: installOverviewRoute }
-  return (await loadDocsPageLinkGroups()).map((group, position) =>
-    position === 0 ? { ...group, links: [overview, ...group.links] } : group,
-  )
 }
 
 export function loadDocsPageLinkGroups(): Promise<DocsLinkGroup[]> {

@@ -8,7 +8,6 @@ import {
   mermaidDiagramsPlugin,
   scrollableTablesPlugin,
 } from './src/docs/markdown'
-import { readProductRef } from './src/docs/product'
 
 export default defineConfig({
   site: 'https://spyria.dev',
@@ -17,7 +16,7 @@ export default defineConfig({
   build: { format: 'file', inlineStylesheets: 'never' },
   markdown: {
     processor: satteri({
-      mdastPlugins: [docsLinksPlugin(readProductRef()), mermaidDiagramsPlugin],
+      mdastPlugins: [docsLinksPlugin, mermaidDiagramsPlugin],
       hastPlugins: [scrollableTablesPlugin, alignedCellsPlugin],
     }),
     syntaxHighlight: { type: 'shiki', excludeLangs: ['mermaid'] },

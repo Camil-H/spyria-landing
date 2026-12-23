@@ -4,7 +4,7 @@ Instructions for anyone changing this repository: coding agents and people. Read
 
 ## What this is
 
-The public site of Spyria at `spyria.dev`: Home, the docs (the install overview at `/docs/install`, the install and run guides under it, and the Using Spyria pages), and the install script at `/install`. Spyria itself lives in [github.com/Camil-H/spyria](https://github.com/Camil-H/spyria); its `docs/` folder is the single source of the docs pages, fetched at build time and never copied here.
+The public site of Spyria at `spyria.dev`: Home, Pricing at `/pricing`, the docs (the Using Spyria pages under `/docs/…`), and the install script at `/install`. The docs pages are written here, in `src/content/docs/`; the site links nowhere into the product's source.
 
 Stack: Astro (static output), Tailwind v4, Bun for scripts and the lockfile, Cloudflare Workers static assets (`wrangler.jsonc` serves `dist/`). Design rules: [.agents/skills/site-design/SKILL.md](.agents/skills/site-design/SKILL.md).
 
@@ -27,23 +27,21 @@ Stack: Astro (static output), Tailwind v4, Bun for scripts and the lockfile, Clo
 
 ```sh
 bun install
-bun run sync            # fetch the product docs at product.ref into .product/
 bun run dev             # http://localhost:4321
-bun run build           # sync, dist/, then the Pagefind index in dist/pagefind/
+bun run build           # dist/, then the Pagefind index in dist/pagefind/
 bun run check           # typecheck, lint, test:unit, build, check:links, check:budgets, check:search, test
 bun run og              # redraw the social card public/og/home.png with Playwright (run by hand, commit the PNG)
 ```
 
 `bunx biome check --write .` fixes formatting and import order. `PUBLIC_CF_ANALYTICS_TOKEN` at build time adds the Cloudflare Web Analytics beacon.
 
-## Docs from the product repository
+## Docs and pricing
 
-- `product.ref` holds the full commit SHA of the product the docs are built from. `scripts/sync-product.ts` (run by `dev`, `build` and `typecheck`) checks out the product's `docs/` and `deploy/install.sh` at that commit into `.product/` (gitignored, never edited by hand), with each page's last-changed date in `.product/docs-dates.json`. It skips the fetch when `.product/` already matches the ref.
-- The product repository is public: the sync needs no token.
-- `src/pages/install.ts` serves that `install.sh` at `/install` as plain text (`curl -fsSL https://spyria.dev/install | sh`).
-- The site publishes only the pages listed in `docsSections` of `src/docs/routes.ts`, in two sections: Install and run, for whoever runs the deployment, under `/docs/install/…`; Using Spyria, for workspace admins and members, under `/docs/…`. The rest of the product docs is written for contributors and stays on GitHub: links to it go to the file at `product.ref`. `/docs/install` itself is `src/pages/docs/install.astro`, written here: the install options, linking to the guides. The navigation ("Docs") and Home link to it.
-- `src/docs/` turns those files into pages: the sidebar lists the two sections, the overview first, links between published pages become site links and links elsewhere in the product become GitHub links at `product.ref`, Mermaid diagrams become inline SVG at build time, code colours are classes (the Content-Security-Policy allows no inline style). Each published page also has a Markdown twin at its path with `.md`.
-- A push to the product's `main` that touches `docs/**` dispatches `product-docs-changed`; `.github/workflows/sync.yml` then opens or updates the pull request "docs: sync to <sha>" from `sync/product-docs`. Run it by hand from the Actions tab with a commit SHA to move the docs to any product commit.
+- The docs pages are the Markdown files in `src/content/docs/`, edited here. The site publishes only the pages listed in `docsSections` of `src/docs/routes.ts`: the Using Spyria pages, for workspace admins and members, under `/docs/…`. The navigation ("Docs") links to `docsHomeRoute`, the first of them.
+- `src/docs/` turns those files into pages: the sidebar lists the section, links between published pages become site links (a relative link to anything else fails the build), Mermaid diagrams become inline SVG at build time, code colours are classes (the Content-Security-Policy allows no inline style). Each page shows its last-changed date from this repository's git history and has a Markdown twin at its path with `.md`.
+- The install and run guides are not published: self-hosting is part of the Enterprise plan, and old `/docs/install` links redirect to `/pricing` (`public/_redirects`).
+- `/pricing` is `src/pages/pricing.astro`, written from the product decision on plans and billing; keep its prices equal to the Stripe prices by hand.
+- `src/pages/install.ts` serves `src/install.sh`, a copy of the product's `deploy/install.sh`, at `/install` as plain text, until self-serve installs replace it. Update the copy by hand when the product's script changes.
 
 ## Tests
 
