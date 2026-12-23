@@ -5,7 +5,7 @@ const homeSections = [
   { heading: 'Working with agents is still a solo act', text: 'someone pastes a transcript into Slack' },
   {
     heading: 'One workspace for people and agents',
-    text: 'Every agent chat gets a private space on a machine you',
+    text: 'every agent chat gets its own',
   },
   {
     heading: 'A person behind every agent',
@@ -16,8 +16,8 @@ const homeSections = [
     text: 'at 100% their model calls stop until the period ends',
   },
   {
-    heading: 'Runs on your servers',
-    text: 'You need a machine with Docker, an HTTPS address and an identity provider.',
+    heading: 'Start free, grow with your team',
+    text: 'Start a workspace for free and invite up to 5 people.',
   },
 ]
 const heroSpires = 'svg[data-spires-animated="hero-spires"]'
@@ -186,7 +186,7 @@ test('As a visitor scrolling past the hero, the spires stop animating once they 
   const startedAt = await spiresClock(page)
   await expect.poll(() => spiresClock(page)).toBeGreaterThan(startedAt)
 
-  await page.getByRole('heading', { name: 'Runs on your servers' }).scrollIntoViewIfNeeded()
+  await page.getByRole('heading', { name: 'Start free, grow with your team' }).scrollIntoViewIfNeeded()
   await expect
     .poll(() => page.locator(heroSpires).evaluate((spires: SVGSVGElement) => spires.animationsPaused()))
     .toBe(true)
@@ -207,4 +207,15 @@ test('As a visitor, Home runs within its Content-Security-Policy', async ({ page
   await expect(page.locator(`${heroSpires} animate`).first()).toBeAttached()
   await page.waitForTimeout(500)
   expect(await page.evaluate(() => (window as unknown as { cspViolations: string[] }).cspViolations)).toEqual([])
+})
+
+test('As an engineering lead on Home, I follow "See pricing" to the plans and find no source licence or self-hosting claim', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await expect(page.getByRole('main')).not.toContainText(/Business Source License|source available|self-hosted/i)
+  await expect(page.getByRole('main')).toContainText('on your own servers, is part of the Enterprise plan.')
+  await page.getByRole('link', { name: 'See pricing' }).click()
+  await expect(page).toHaveURL(/\/pricing$/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pricing')
 })

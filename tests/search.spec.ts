@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test'
-import { productLicenseUrl, productRepositoryUrl } from '../src/site'
 
 const siteOrigin = 'https://spyria.dev'
 const sitePathOf = (url: string) => new URL(url).pathname
@@ -29,7 +28,8 @@ test('As a crawler, I fetch /sitemap.xml and find every published page with its 
   ].map(([, url, lastModified]) => ({ url, lastModified }))
   const urls = entries.map(({ url }) => url)
   expect(urls).toContain(`${siteOrigin}/`)
-  expect(urls).toContain(`${siteOrigin}/docs/install`)
+  expect(urls).toContain(`${siteOrigin}/pricing`)
+  expect(urls.filter((url) => url?.includes('/docs/install'))).toEqual([])
   expect(urls).not.toContain(`${siteOrigin}/docs`)
   expect(urls.filter((url) => url?.includes('404'))).toEqual([])
   for (const { url, lastModified } of entries) {
@@ -38,7 +38,7 @@ test('As a crawler, I fetch /sitemap.xml and find every published page with its 
   }
 })
 
-test("As a search engine, I read Home's JSON-LD and get Organization, WebSite and SoftwareApplication, with the licence and repository", async ({
+test("As a search engine, I read Home's JSON-LD and get Organization, WebSite and SoftwareApplication, with a free offer and no licence", async ({
   page,
 }) => {
   await page.goto('/')
@@ -51,11 +51,10 @@ test("As a search engine, I read Home's JSON-LD and get Organization, WebSite an
     name: 'Spyria',
     description,
     applicationCategory: 'DeveloperApplication',
-    license: productLicenseUrl,
-    sameAs: [productRepositoryUrl],
     offers: { price: '0' },
   })
   expect(blocks[0]).toMatchObject({ name: 'Spyria', url: `${siteOrigin}/` })
+  expect(blocks[2]).not.toHaveProperty('license')
   expect((await page.request.get(sitePathOf(blocks[0].logo))).status()).toBe(200)
 })
 
@@ -88,12 +87,14 @@ test('As a coding agent, I fetch /llms.txt and get the summary and links', async
   expect(response.status()).toBe(200)
   expect(response.headers()['content-type']).toContain('text/plain')
   const llmsText = await response.text()
-  expect(llmsText.startsWith('# Spyria\n\n> Spyria is a self-hosted workspace')).toBe(true)
-  expect(llmsText).toContain('Business Source License 1.1')
+  expect(llmsText.startsWith('# Spyria\n\n> Spyria is a workspace')).toBe(true)
+  expect(llmsText).not.toMatch(/self-hosted workspace|github\.com\/Camil-H/i)
+  expect(llmsText).not.toMatch(/Business Source License|source available/i)
+  expect(llmsText).toContain('Starter, free for up to 5 members')
   expect(llmsText).not.toMatch(/open source/i)
   expect(llmsText).toContain(`[Home](${siteOrigin}/)`)
-  expect(llmsText).toContain(`[Install Spyria](${siteOrigin}/docs/install)`)
-  expect(llmsText).toContain(`(${productRepositoryUrl}/blob/main/docs/README.md)`)
+  expect(llmsText).toContain(`[Pricing](${siteOrigin}/pricing)`)
+  expect(llmsText).not.toContain(`${siteOrigin}/docs/install`)
   for (const [, path] of llmsText.matchAll(/\]\(https:\/\/spyria\.dev(\/[^)\s]*)\)/g))
     expect((await request.get(path ?? '')).status(), path).toBe(200)
 })

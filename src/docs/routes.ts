@@ -1,5 +1,3 @@
-export const installOverviewRoute = '/docs/install'
-
 export interface DocsPage {
   docsPath: string
   route: string
@@ -12,24 +10,12 @@ export interface DocsSection {
 
 export const docsSections: DocsSection[] = [
   {
-    title: 'Install and run',
-    pages: [
-      { docsPath: 'guides/install.md', route: '/docs/install/one-machine' },
-      { docsPath: 'guides/cloud-aws.md', route: '/docs/install/aws' },
-      { docsPath: 'guides/cloud-azure.md', route: '/docs/install/azure' },
-      { docsPath: 'guides/cloud-gcp.md', route: '/docs/install/google-cloud' },
-      { docsPath: 'guides/operations.md', route: '/docs/install/operations' },
-      { docsPath: 'guides/security.md', route: '/docs/install/security' },
-      { docsPath: 'guides/troubleshooting.md', route: '/docs/install/troubleshooting' },
-    ],
-  },
-  {
     title: 'Using Spyria',
     pages: [
-      { docsPath: 'features/chats-and-sharing.md', route: '/docs/chats-and-sharing' },
-      { docsPath: 'features/agents.md', route: '/docs/agents' },
-      { docsPath: 'features/machines.md', route: '/docs/machines' },
-      { docsPath: 'features/dev-mode.md', route: '/docs/dev-mode' },
+      { docsPath: 'chats-and-sharing.md', route: '/docs/chats-and-sharing' },
+      { docsPath: 'agents.md', route: '/docs/agents' },
+      { docsPath: 'machines.md', route: '/docs/machines' },
+      { docsPath: 'dev-mode.md', route: '/docs/dev-mode' },
     ],
   },
 ]
@@ -48,3 +34,7 @@ export function docsRouteOf(docsPath: string): string {
     throw new NotAPublishedDocsPageError(`${docsPath} is not a published docs page, so the site has no page for it`)
   return docsPage.route
 }
+
+export const docsHomeRoute = '/docs/chats-and-sharing'
+
+export const docsDirectory = 'src/content/docs'

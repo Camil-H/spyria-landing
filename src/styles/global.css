@@ -358,39 +358,6 @@
   }
 }
 
-.docs-prose .install-options {
-  display: grid;
-  gap: 1rem;
-  margin-top: 2rem;
-}
-
-.docs-prose .install-option {
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-raised);
-  padding: 1.5rem;
-
-  & h2 {
-    margin-top: 0;
-  }
-
-  & p {
-    margin-top: 0.5rem;
-  }
-
-  & .install-option-guides {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
-    margin-top: 1rem;
-  }
-}
-
-.docs-prose .install-command {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
 .docs-search {
   --pf-font: var(--font-sans);
   --pf-text: var(--color-ink);
@@ -442,4 +409,74 @@
     linear-gradient(to bottom, transparent, black 60%),
     linear-gradient(to right, transparent, black 25%, black 75%, transparent);
   mask-composite: intersect;
+}
+
+.plan-table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+
+  & th,
+  & td {
+    padding-block: 0.75rem;
+    vertical-align: top;
+  }
+
+  & tbody tr {
+    border-top: 1px solid var(--color-line);
+  }
+
+  & tbody td {
+    color: var(--color-muted);
+  }
+
+  & .plan-table-check {
+    width: 1.25rem;
+    height: 1.75rem;
+  }
+
+  @media (width >= 40rem) {
+    & th,
+    & td {
+      padding-inline: 0.75rem;
+    }
+
+    & th[scope="row"] {
+      padding-left: 0;
+    }
+
+    & thead th {
+      width: 20%;
+    }
+
+    & .plan-table-label {
+      display: none;
+    }
+  }
+
+  @media (width < 40rem) {
+    & thead {
+      display: none;
+    }
+
+    & tbody tr {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 0.75rem;
+      padding-block: 0.75rem;
+    }
+
+    & th[scope="row"] {
+      grid-column: 1 / -1;
+      padding-block: 0 0.5rem;
+    }
+
+    & tbody td {
+      padding-block: 0;
+    }
+
+    & .plan-table-label {
+      display: block;
+    }
+  }
 }

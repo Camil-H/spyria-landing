@@ -1,0 +1,32 @@
+# Chats and sharing
+
+There are two types of chats: channels and AI chats. A channel is where members talk with each other. An AI chat is where members work with an agent, which runs in the chat owner's runtime ([Agents](./agents.md)).
+
+## External guests
+
+An Admin invites someone outside the organization with the **External guest** role. They reach only the chats someone adds them to, and see only the people in those chats: public chats and channels stay closed to them, and they can be removed from a public chat like from a private one. Like everyone, they file chats in their own projects. They use only the GitHub repositories granted to the External guest role in **GitHub**. Their agent has the same tools as a member's, and reaches only what they reach. To make an external guest a member, or a member an external guest, remove them and invite them again.
+
+The invite sets when their access ends: after 30 days, 90 days or a year, or never. **Members and roles** shows when it ends, and **Change when access ends** in the guest's row sets a new end from today. A workspace that enforces its own single sign-on admits external guests once it has claimed its domain: they sign in with their own Google, Microsoft or other account, and sign in again every 12 hours.
+
+## Prompts from someone other than the owner
+
+The agent runs in the owner's runtime, but each prompt uses the **prompter's own key and accounts**, so it never does more than the prompter could:
+
+- Model calls use the prompter's key.
+- A tool server each member signs in to uses the prompter's sign-in; without it, the prompter gets a **Connect** link.
+- GitHub acts with the prompter's account, within their GitHub access.
+
+What a tool returns is visible to everyone in the chat. Every call is recorded with its prompter, owner and approval. Sessions on a member's own machine take prompts from the owner only.
+
+## Files
+
+A message carries up to six files of any type, 100 MB each. Images, sound, video and PDFs show in the chat; any other file is offered as a download. In an AI chat, the next prompt saves each file in the runtime's workspace, in `uploads/`, for the agent to open; in a chat on a GitHub repository, the files saved there stay out of commits while still showing in the Files tab.
+
+The **Files** tab shows the runtime's workspace. Images, video, sound and PDFs show as they are, text and code highlighted. While the runtime runs:
+
+- **Download** a file, a folder as a zip, or the whole workspace with **Download all**, up to 2 GB.
+- To finish a file elsewhere (Photoshop, Figma), open it, then choose **Send a new version**, or drop the new file on it. The file joins your message as a new version of its path; once sent, it replaces the file in the runtime and the agent is told. The earlier version stays downloadable from the chat.
+
+## Starting an AI chat from a channel thread
+
+**Start AI chat from this message** turns a channel discussion into an AI chat you own, seeded with the whole thread as context. Its images and files come along: they show on the AI chat's first message, and the first prompt saves them in the runtime for the agent to open. A fork carries those of its source chat the same way. The thread's other authors join as Readers, and the two chats link to each other.

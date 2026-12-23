@@ -1,9 +1,11 @@
-export const productRepositoryUrl = 'https://github.com/Camil-H/spyria'
-export const productLicenseUrl = `${productRepositoryUrl}/blob/main/LICENSE`
+import { docsHomeRoute } from './docs/routes'
 
-export const navigation = [{ label: 'Docs', href: '/docs/install', currentFor: '/docs/' }]
+export const navigation = [
+  { label: 'Docs', href: docsHomeRoute, currentFor: '/docs/' },
+  { label: 'Pricing', href: '/pricing', currentFor: '/pricing' },
+]
 
 export const publishedPages = [
   { path: '/', sourceFiles: ['src/pages/index.astro', 'src/components/Transcript.astro'] },
-  { path: '/docs/install', sourceFiles: ['src/pages/docs/install.astro'] },
+  { path: '/pricing', sourceFiles: ['src/pages/pricing.astro'] },
 ]

@@ -1,12 +1,9 @@
-/docs/install/manual-install /docs/install/one-machine 301
-/docs/install/manual-install.md /docs/install/one-machine.md 301
-/docs/install/cloud /docs/install 301
-/docs/install/cloud.md /docs/install 301
 /docs/install/machines /docs/machines 301
 /docs/install/machines.md /docs/machines.md 301
-/docs/install/who-can-join /docs/install/operations#account-providers 301
-/docs/install/who-can-join.md /docs/install/operations.md 301
-/docs/who-can-join /docs/install/operations#account-providers 301
-/docs/who-can-join.md /docs/install/operations.md 301
+/docs/install /pricing 301
+/docs/install.md /pricing 301
+/docs/install/* /pricing 301
+/docs/who-can-join /pricing 301
+/docs/who-can-join.md /pricing 301
 /docs/administration /docs/agents 301
 /docs/administration.md /docs/agents.md 301

@@ -1,7 +1,7 @@
 ---
-import { editOnGitHubUrl, readDocsDates, readProductRef } from '../docs/product'
-import { loadDocsLinkGroups } from '../docs/sidebar'
-import { productRepositoryUrl } from '../site'
+import { docsDirectory } from '../docs/routes'
+import { loadDocsPageLinkGroups } from '../docs/sidebar'
+import { lastCommitDateOf } from '../search/last-modified'
 import Page from './Page.astro'
 
 export interface DocsSection {
@@ -18,13 +18,12 @@ interface Props {
 }
 
 const { route, title, description, sections, docsPath } = Astro.props
-const linkGroups = await loadDocsLinkGroups()
+const linkGroups = await loadDocsPageLinkGroups()
 const docsLinks = linkGroups.flatMap((group) => group.links)
 const position = docsLinks.findIndex((link) => link.route === route)
 const previous = position > 0 ? docsLinks[position - 1] : undefined
 const next = position >= 0 ? docsLinks[position + 1] : undefined
-const productRef = readProductRef()
-const lastChanged = docsPath && readDocsDates()[docsPath]
+const lastChanged = docsPath && lastCommitDateOf([`${docsDirectory}/${docsPath}`])
 const lastChangedLabel =
   lastChanged &&
   new Date(lastChanged).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
@@ -83,10 +82,6 @@ const linkClass =
       {
         docsPath && (
           <footer class="caption mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-6 text-muted">
-            <a href={editOnGitHubUrl(docsPath)} class="rounded-sm hover:text-ink">Edit on GitHub</a>
-            <span>
-              Documents Spyria at <a href={`${productRepositoryUrl}/commit/${productRef}`} class="rounded-sm font-mono hover:text-ink">{productRef.slice(0, 7)}</a>
-            </span>
             {lastChanged && <span>Last changed <time datetime={lastChanged}>{lastChangedLabel}</time></span>}
           </footer>
         )

@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css'
-import { navigation, productLicenseUrl, productRepositoryUrl } from '../site'
+import { navigation } from '../site'
 
 interface Props {
   title: string
@@ -102,9 +102,6 @@ const currentPath = Astro.url.pathname
             </a>
           ))
         }
-        <a href={productRepositoryUrl} class="title rounded-sm text-muted transition-colors duration-150 ease-settle hover:text-ink">
-          GitHub
-        </a>
         <button
           type="button"
           data-theme-toggle
@@ -125,13 +122,6 @@ const currentPath = Astro.url.pathname
       <slot />
     </main>
     <footer class="mt-24">
-      <nav
-        aria-label="Footer"
-        class="caption mx-auto flex max-w-5xl flex-wrap gap-x-6 gap-y-2 border-t border-line px-4 py-10 text-muted sm:px-6"
-      >
-        <a href={productRepositoryUrl} class="rounded-sm hover:text-ink">GitHub</a>
-        <a href={productLicenseUrl} class="rounded-sm hover:text-ink">License</a>
-      </nav>
       <slot name="footer" />
     </footer>
   </body>

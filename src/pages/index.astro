@@ -3,11 +3,10 @@ import ChannelThread from '../components/ChannelThread.astro'
 import Spires from '../components/Spires.astro'
 import Transcript from '../components/Transcript.astro'
 import Page from '../layouts/Page.astro'
-import { productLicenseUrl, productRepositoryUrl } from '../site'
 
 const runIn = 'font-medium text-ink'
 const description =
-  'A self-hosted workspace where your team and its AI agents share chats, sandboxed runtimes and pull requests. Your keys, your servers, your sign-in.'
+  'A workspace where your team and its AI agents share chats, sandboxed runtimes and pull requests. Your model keys, your sign-in.'
 const siteUrl = new URL('/', Astro.site).href
 const structuredData = [
   {
@@ -16,7 +15,6 @@ const structuredData = [
     name: 'Spyria',
     url: siteUrl,
     logo: new URL('/favicon.svg', Astro.site).href,
-    sameAs: [productRepositoryUrl],
   },
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Spyria', url: siteUrl },
   {
@@ -28,8 +26,6 @@ const structuredData = [
     applicationCategory: 'DeveloperApplication',
     operatingSystem: 'Linux, macOS',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    license: productLicenseUrl,
-    sameAs: [productRepositoryUrl],
   },
 ]
 ---
@@ -43,11 +39,11 @@ const structuredData = [
     <div class="mx-auto max-w-3xl text-center">
       <h1 id="hero-heading" class="display-1">Everyone works with agents. Rarely together.</h1>
       <p class="lead mx-auto mt-8 max-w-2xl text-muted">
-        Spyria is a self-hosted workspace where people and agents work in the same chats. Everyone can follow an agent's
+        Spyria is a workspace where people and agents work in the same chats. Everyone can follow an agent's
         work, answer its questions and pick up where a colleague left off.
       </p>
       <div class="mt-10 flex justify-center">
-        <a href="/docs/install" class="title button-primary">Install Spyria <span aria-hidden="true">→</span></a>
+        <a href="/pricing" class="title button-primary">See pricing <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <div data-hero-story class="relative isolate mt-12 py-16 sm:mt-16 sm:py-24">
@@ -82,8 +78,8 @@ const structuredData = [
     <h2 id="workspace-heading" class="heading-2">One workspace for people and agents</h2>
     <div class="body mt-8 space-y-6 text-muted">
       <p>
-        <strong class={runIn}>Each agent in its own space.</strong> Every agent chat gets a private space on a machine you
-        control, where the agent can install, build and test without touching anyone's laptop. Members who prefer Claude
+        <strong class={runIn}>Each agent in its own space.</strong> On Team and Enterprise, every agent chat gets its own
+        private runtime, where the agent can install, build and test without touching anyone's laptop. Members who prefer Claude
         Code or Codex bring them in from their own laptop, and the team still reads along.
       </p>
       <p>
@@ -136,15 +132,15 @@ const structuredData = [
         the team can still read along.
       </li>
       <li>
-        <strong class={runIn}>Any provider, any model.</strong> Anthropic, OpenAI, Mistral, Gemini and others, through one
-        gateway you host.
+        <strong class={runIn}>Any provider, any model.</strong> Anthropic, OpenAI, Mistral, Gemini and others, through
+        Spyria's model gateway.
       </li>
     </ul>
   </section>
 
   <section aria-labelledby="costs-heading" class="mt-24 max-w-2xl">
     <h2 id="costs-heading" class="heading-2">Spend you can see and cap</h2>
-    <p class="body mt-8">Every model call goes through a gateway you host, so you know what each agent costs.</p>
+    <p class="body mt-8">Every model call goes through Spyria's gateway, so you know what each agent costs.</p>
     <div class="body mt-8 space-y-6 text-muted">
       <p>
         <strong class={runIn}>Costs by member, project and model.</strong> Admins follow spend over time and see what moved
@@ -162,26 +158,21 @@ const structuredData = [
     </div>
   </section>
 
-  <section aria-labelledby="self-hosted-heading" class="mt-24 max-w-2xl">
-    <h2 id="self-hosted-heading" class="heading-2">Runs on your servers</h2>
+  <section aria-labelledby="start-heading" class="mt-24 max-w-2xl">
+    <h2 id="start-heading" class="heading-2">Start free, grow with your team</h2>
     <div class="body mt-8 space-y-6">
       <p>
-        One Docker Compose file runs Postgres, the server, the sync service and the model gateway. Runtime hosts dial out to
-        it, so a VM or a laptop can run agents without opening a port. People sign in through your own identity provider:
-        Google Workspace, Microsoft Entra or any OIDC provider.
+        Start a workspace for free and invite up to 5 people. Members sign in with their own Google, Microsoft or other
+        work account, and Admins can claim your domain and require single sign-on, on every plan.
       </p>
       <p>
-        You need a machine with Docker, an HTTPS address and an identity provider.
-      </p>
-      <p><a href="/docs/install" class="text-link">Read the install guide</a></p>
-      <p>
-        Prefer a hosted version? Email <a href="mailto:camil@spyria.dev" class="text-link">camil@spyria.dev</a>.
+        When the team grows, Team adds unlimited members and guests, runtimes for your agents and unlimited history.
+        A dedicated install, in the region you choose or on your own servers, is part of the <a
+          href="/pricing"
+          class="text-link">Enterprise plan</a
+        >.
       </p>
     </div>
-    <p class="caption mt-8 text-muted">
-      Source available under the Business Source License 1.1. Free in production for organizations under USD 1 million in yearly revenue or with fewer than 5 employees;
-      each version becomes Apache 2.0 two years after its release.
-    </p>
   </section>
 
   <Spires idPrefix="footer-spires" slot="footer" anchor="bottom" class="spires-still mx-auto block h-64 w-full max-w-xl" />

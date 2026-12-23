@@ -1,0 +1,128 @@
+---
+import Page from '../layouts/Page.astro'
+
+const description =
+  'Spyria plans: Starter is free for up to 5 members, Team is $10 per seat a month, and Enterprise is priced with you.'
+
+const plans = [
+  {
+    name: 'Starter',
+    price: 'Free',
+    terms: 'For up to 5 members.',
+    summary: 'Chats, channels and agents on your own model keys, with Claude Code and Codex on your own machine.',
+  },
+  {
+    name: 'Team',
+    price: '$10',
+    terms: 'Per seat a month, or $110 per seat a year. Starts with a 7-day trial.',
+    summary: 'Unlimited members and guests, runtime hours for your agents, custom roles and unlimited history.',
+  },
+  {
+    name: 'Enterprise',
+    price: 'Contact us',
+    terms: 'Priced with you.',
+    summary: 'Everything in Team, plus SCIM, audit log export, admin controls and a dedicated install.',
+    contact: { label: 'Contact us about Enterprise', href: 'mailto:camil@spyria.dev' },
+  },
+]
+
+const planNames = plans.map((plan) => plan.name)
+const included = 'included'
+const notIncluded = '—'
+
+const features = [
+  { name: 'Members', values: ['Up to 5', 'Unlimited', 'Unlimited'] },
+  {
+    name: 'Chats, channels and agents on your own model keys; Claude Code and Codex on your own machine',
+    values: [included, included, included],
+  },
+  { name: 'SSO enforcement and domain claims', values: [included, included, included] },
+  { name: 'Runtime hours', values: [notIncluded, 'Included each month, then billed by the hour', 'Negotiated'] },
+  { name: 'Shared tool connections', values: ['Up to 5', 'Unlimited', 'Unlimited'] },
+  { name: 'External guests', values: [notIncluded, included, included] },
+  { name: 'Custom roles', values: [notIncluded, included, included] },
+  { name: 'Message history', values: ['90 days', 'Unlimited', 'Unlimited, with retention settings'] },
+  { name: 'SCIM and audit log export', values: [notIncluded, notIncluded, included] },
+  {
+    name: 'Internet allowlist for browsers and approval rules set by admins',
+    values: [notIncluded, notIncluded, included],
+  },
+  { name: 'Dedicated install, region choice or self-hosting', values: [notIncluded, notIncluded, included] },
+  { name: 'Data processing agreement', values: [notIncluded, notIncluded, included] },
+]
+---
+
+<Page title="Pricing" description={description}>
+  <section aria-labelledby="pricing-heading" class="pt-12 sm:pt-16">
+    <h1 id="pricing-heading" class="display-1 max-w-3xl">Pricing</h1>
+    <p class="lead mt-8 max-w-2xl text-muted">
+      Start free with a small team. Pay per seat when the team grows, and talk to us when you need your own install.
+    </p>
+
+    <div class="mt-16 grid gap-12 sm:grid-cols-3 sm:gap-8">
+      {
+        plans.map((plan) => (
+          <section aria-labelledby={`plan-${plan.name.toLowerCase()}`} class="border-t border-line pt-6">
+            <h2 id={`plan-${plan.name.toLowerCase()}`} class="heading-3">
+              {plan.name}
+            </h2>
+            <p class="heading-2 mt-4">{plan.price}</p>
+            <p class="caption mt-2 text-muted">{plan.terms}</p>
+            <p class="body mt-6">{plan.summary}</p>
+            {plan.contact && (
+              <p class="body mt-6">
+                <a href={plan.contact.href} class="text-link">{plan.contact.label}</a>
+              </p>
+            )}
+          </section>
+        ))
+      }
+    </div>
+  </section>
+
+  <section aria-labelledby="compare-heading" class="mt-24">
+    <h2 id="compare-heading" class="heading-2">Compare the plans</h2>
+    <table class="plan-table body mt-12 w-full">
+      <thead>
+        <tr>
+          <td></td>
+          {planNames.map((name) => <th scope="col" class="title">{name}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          features.map((feature) => (
+            <tr>
+              <th scope="row" class="title">
+                {feature.name}
+              </th>
+              {feature.values.map((value, index) => (
+                <td>
+                  <span class="plan-table-label caption text-muted" aria-hidden="true">
+                    {planNames[index]}
+                  </span>
+                  {value === included ? (
+                    <>
+                      <svg class="plan-table-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path d="M3 8.5 6.5 12 13 4.5" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <span class="sr-only">Included</span>
+                    </>
+                  ) : value === notIncluded ? (
+                    <>
+                      <span aria-hidden="true">{value}</span>
+                      <span class="sr-only">Not included</span>
+                    </>
+                  ) : (
+                    value
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p class="caption mt-8 text-muted">Prices in US dollars, before tax.</p>
+  </section>
+</Page>
