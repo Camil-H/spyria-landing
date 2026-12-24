@@ -10,3 +10,6 @@
 
 /install
   Content-Type: text/plain; charset=utf-8
+
+/.well-known/microsoft-identity-association.json
+  Content-Type: application/json
