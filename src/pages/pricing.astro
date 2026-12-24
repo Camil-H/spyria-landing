@@ -61,10 +61,10 @@ const features = [
       Start free with a small team. Pay per seat when the team grows, and talk to us when you need your own install.
     </p>
 
-    <div class="mt-16 grid gap-12 sm:grid-cols-3 sm:gap-8">
+    <div class="mt-16 grid gap-12 sm:grid-cols-3 sm:gap-x-8">
       {
         plans.map((plan) => (
-          <section aria-labelledby={`plan-${plan.name.toLowerCase()}`} class="flex flex-col border-t border-line pt-6">
+          <section aria-labelledby={`plan-${plan.name.toLowerCase()}`} class="flex flex-col border-t border-line pt-6 sm:row-span-5 sm:grid sm:grid-rows-subgrid sm:gap-y-0">
             <h2 id={`plan-${plan.name.toLowerCase()}`} class="heading-3">
               {plan.name}
             </h2>

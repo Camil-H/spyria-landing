@@ -89,8 +89,8 @@ test('As a team lead planning agent work, I see the runtime hours Team includes 
 }) => {
   await page.goto('/pricing')
   const runtimeHours = page.getByRole('region', { name: 'Runtime hours on Team' })
-  await expect(runtimeHours.getByRole('row', { name: /^Small/ }).getByRole('cell')).toHaveText(['50 hours', '$0.25'])
-  await expect(runtimeHours.getByRole('row', { name: /^Medium/ }).getByRole('cell')).toHaveText(['25 hours', '$0.45'])
+  await expect(runtimeHours.getByRole('row', { name: /^Small/ }).getByRole('cell')).toHaveText(['40 hours', '$0.25'])
+  await expect(runtimeHours.getByRole('row', { name: /^Medium/ }).getByRole('cell')).toHaveText(['20 hours', '$0.45'])
   await expect(runtimeHours.getByRole('row', { name: /^Large/ }).getByRole('cell')).toHaveText(['5 hours', '$0.85'])
 })
 
