@@ -20,8 +20,8 @@ export const appLinks = {
 export const teamSeatPrice = { monthly: 10, yearly: 110, currency: 'USD' }
 
 export const teamRuntimeHours = [
-  { size: 'Small', includedHoursPerMonth: 50, pricePerExtraHour: 0.25 },
-  { size: 'Medium', includedHoursPerMonth: 25, pricePerExtraHour: 0.45 },
+  { size: 'Small', includedHoursPerMonth: 40, pricePerExtraHour: 0.25 },
+  { size: 'Medium', includedHoursPerMonth: 20, pricePerExtraHour: 0.45 },
   { size: 'Large', includedHoursPerMonth: 5, pricePerExtraHour: 0.85 },
 ]
 
