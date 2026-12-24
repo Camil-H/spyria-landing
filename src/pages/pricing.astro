@@ -15,7 +15,7 @@ const plans = [
   {
     name: 'Team',
     price: formatDollars(teamSeatPrice.monthly),
-    terms: `Per seat a month, or ${formatDollars(teamSeatPrice.yearly)} per seat a year. Starts with a 7-day trial and a card on file.`,
+    terms: `Per seat a month, or ${formatDollars(teamSeatPrice.yearly)} per seat a year.\nStarts with a 7-day trial.`,
     summary: 'Unlimited members and guests, runtime hours for your agents, custom roles and unlimited history.',
     action: { label: 'Start the Team trial', href: appLinks.startTeamTrial, style: 'button-primary' },
   },
@@ -69,7 +69,7 @@ const features = [
               {plan.name}
             </h2>
             <p class="heading-2 mt-4">{plan.price}</p>
-            <p class="caption mt-2 text-muted">{plan.terms}</p>
+            <p class="caption mt-2 whitespace-pre-line text-muted">{plan.terms}</p>
             <p class="body mt-6">{plan.summary}</p>
             <div class="mt-auto pt-8">
               <a href={plan.action.href} class:list={['title', plan.action.style]}>
