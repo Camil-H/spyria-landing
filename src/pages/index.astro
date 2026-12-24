@@ -3,6 +3,7 @@ import ChannelThread from '../components/ChannelThread.astro'
 import Spires from '../components/Spires.astro'
 import Transcript from '../components/Transcript.astro'
 import Page from '../layouts/Page.astro'
+import { appLinks } from '../site'
 
 const runIn = 'font-medium text-ink'
 const description =
@@ -42,8 +43,9 @@ const structuredData = [
         Spyria is a workspace where people and agents work in the same chats. Everyone can follow an agent's
         work, answer its questions and pick up where a colleague left off.
       </p>
-      <div class="mt-10 flex justify-center">
-        <a href="/pricing" class="title button-primary">See pricing <span aria-hidden="true">→</span></a>
+      <div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+        <a href={appLinks.start} class="title button-primary sm:w-auto">Start now <span aria-hidden="true">→</span></a>
+        <a href="/pricing" class="title button-secondary sm:w-auto">See pricing</a>
       </div>
     </div>
     <div data-hero-story class="relative isolate mt-12 py-16 sm:mt-16 sm:py-24">
@@ -170,6 +172,11 @@ const structuredData = [
         A dedicated install, in the region you choose or on your own servers, is part of the <a
           href="/pricing"
           class="text-link">Enterprise plan</a
+        >.
+      </p>
+      <p>
+        <a href={appLinks.start} class="text-link">Start a workspace now</a>, or <a href="/pricing" class="text-link"
+          >compare the plans</a
         >.
       </p>
     </div>

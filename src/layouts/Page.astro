@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css'
-import { navigation } from '../site'
+import { legalLinks, navigation } from '../site'
 
 interface Props {
   title: string
@@ -28,7 +28,10 @@ const currentPath = Astro.url.pathname
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     {!isIndexed && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Spyria" />
     <meta property="og:title" content={fullTitle} />
@@ -123,6 +126,19 @@ const currentPath = Astro.url.pathname
     </main>
     <footer class="mt-24">
       <slot name="footer" />
+      <nav aria-label="Legal" class="caption mx-auto flex max-w-5xl flex-wrap gap-x-6 gap-y-2 px-4 py-8 sm:px-6">
+        {
+          legalLinks.map((link) => (
+            <a
+              href={link.href}
+              class="rounded-sm text-muted transition-colors duration-150 ease-settle hover:text-ink"
+              aria-current={currentPath === link.href ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
     </footer>
   </body>
 </html>

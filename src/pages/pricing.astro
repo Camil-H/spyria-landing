@@ -1,8 +1,8 @@
 ---
 import Page from '../layouts/Page.astro'
+import { appLinks, formatDollars, teamRuntimeHours, teamSeatPrice } from '../site'
 
-const description =
-  'Spyria plans: Starter is free for up to 5 members, Team is $10 per seat a month, and Enterprise is priced with you.'
+const description = `Spyria plans: Starter is free for up to 5 members, Team is ${formatDollars(teamSeatPrice.monthly)} per seat a month, and Enterprise is priced with you.`
 
 const plans = [
   {
@@ -10,19 +10,21 @@ const plans = [
     price: 'Free',
     terms: 'For up to 5 members.',
     summary: 'Chats, channels and agents on your own model keys, with Claude Code and Codex on your own machine.',
+    action: { label: 'Start free', href: appLinks.start, style: 'button-secondary' },
   },
   {
     name: 'Team',
-    price: '$10',
-    terms: 'Per seat a month, or $110 per seat a year. Starts with a 7-day trial.',
+    price: formatDollars(teamSeatPrice.monthly),
+    terms: `Per seat a month, or ${formatDollars(teamSeatPrice.yearly)} per seat a year. Starts with a 7-day trial and a card on file.`,
     summary: 'Unlimited members and guests, runtime hours for your agents, custom roles and unlimited history.',
+    action: { label: 'Start the Team trial', href: appLinks.startTeamTrial, style: 'button-primary' },
   },
   {
     name: 'Enterprise',
     price: 'Contact us',
     terms: 'Priced with you.',
     summary: 'Everything in Team, plus SCIM, audit log export, admin controls and a dedicated install.',
-    contact: { label: 'Contact us about Enterprise', href: 'mailto:camil@spyria.dev' },
+    action: { label: 'Contact us about Enterprise', href: appLinks.contact, style: 'button-secondary' },
   },
 ]
 
@@ -62,18 +64,18 @@ const features = [
     <div class="mt-16 grid gap-12 sm:grid-cols-3 sm:gap-8">
       {
         plans.map((plan) => (
-          <section aria-labelledby={`plan-${plan.name.toLowerCase()}`} class="border-t border-line pt-6">
+          <section aria-labelledby={`plan-${plan.name.toLowerCase()}`} class="flex flex-col border-t border-line pt-6">
             <h2 id={`plan-${plan.name.toLowerCase()}`} class="heading-3">
               {plan.name}
             </h2>
             <p class="heading-2 mt-4">{plan.price}</p>
             <p class="caption mt-2 text-muted">{plan.terms}</p>
             <p class="body mt-6">{plan.summary}</p>
-            {plan.contact && (
-              <p class="body mt-6">
-                <a href={plan.contact.href} class="text-link">{plan.contact.label}</a>
-              </p>
-            )}
+            <div class="mt-auto pt-8">
+              <a href={plan.action.href} class:list={['title', plan.action.style]}>
+                {plan.action.label}
+              </a>
+            </div>
           </section>
         ))
       }
@@ -124,5 +126,40 @@ const features = [
       </tbody>
     </table>
     <p class="caption mt-8 text-muted">Prices in US dollars, before tax.</p>
+  </section>
+
+  <section aria-labelledby="runtime-hours-heading" class="mt-24">
+    <h2 id="runtime-hours-heading" class="heading-2">Runtime hours on Team</h2>
+    <p class="body mt-8 max-w-2xl">
+      Each agent chat on Team runs in a runtime of its own. Every month the workspace includes hours of each runtime
+      size, whatever its seats. Hours beyond them are billed at the hourly price of that size, up to a monthly limit
+      your Admins set.
+    </p>
+    <table class="runtime-table body mt-12 w-full max-w-2xl">
+      <thead>
+        <tr>
+          <th scope="col" class="title pr-3">Runtime size</th>
+          <th scope="col" class="title pr-3">Included each month</th>
+          <th scope="col" class="title">Each extra hour</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          teamRuntimeHours.map((runtime) => (
+            <tr>
+              <th scope="row" class="title pr-3">
+                {runtime.size}
+              </th>
+              <td class="pr-3">{runtime.includedHoursPerMonth} hours</td>
+              <td>{formatDollars(runtime.pricePerExtraHour)}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p class="caption mt-8 max-w-2xl text-muted">
+      Hours are counted to the second, per workspace and calendar month. The 7-day trial includes 7 days' worth of these
+      hours and no extra hours.
+    </p>
   </section>
 </Page>

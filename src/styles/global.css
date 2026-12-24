@@ -97,6 +97,24 @@
   }
 }
 
+@utility button-secondary {
+  display: inline-flex;
+  width: 100%;
+  max-width: var(--container-sm);
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  @apply rounded-full;
+  border: 1px solid var(--color-link-line);
+  padding: calc(0.875rem - 1px) 2rem;
+  color: var(--color-ink);
+  font-weight: 500;
+  transition: background-color 150ms var(--ease-settle);
+  &:hover {
+    background-color: var(--color-hover);
+  }
+}
+
 @layer base {
   html {
     background-color: var(--color-page);
@@ -411,9 +429,9 @@
   mask-composite: intersect;
 }
 
-.plan-table {
+.plan-table,
+.runtime-table {
   border-collapse: collapse;
-  table-layout: fixed;
   text-align: left;
 
   & th,
@@ -429,6 +447,10 @@
   & tbody td {
     color: var(--color-muted);
   }
+}
+
+.plan-table {
+  table-layout: fixed;
 
   & .plan-table-check {
     width: 1.25rem;
