@@ -1,12 +1,12 @@
 # Spyria: Privacy Policy
 
-Effective date: [DATE]
+Effective date: December 24, 2026
 
-This Privacy Policy explains how [LEGAL ENTITY NAME], [REGISTERED ADDRESS] ("Spyria", "we", "us" or "our") collects, uses and shares personal information through the hosted Spyria service at app.spyria.dev and the website spyria.dev (together, the "Service").
+This Privacy Policy explains how Ellundril LLC ("Spyria", "we", "us" or "our") collects, uses and shares personal information through the hosted Spyria service at app.spyria.dev and the website spyria.dev (together, the "Service").
 
 **Two roles.** For account, billing and website information, we decide how it is used: we are its controller, or "business" under California law. For the content that a workspace puts into the Service (messages, files, code), we act on the workspace's behalf: we are its processor, or "service provider" under California law, and the workspace's organization decides how it is used.
 
-We do not sell your personal information, we do not share it for cross-context behavioral advertising, and we do not use your content to train AI models.
+We do not sell your personal information, and we do not share it for cross-context behavioral advertising.
 
 ## 1. INFORMATION WE COLLECT
 
@@ -14,7 +14,7 @@ We do not sell your personal information, we do not share it for cross-context b
 
 1.2 **Workspace content** - Messages, files, attachments, code, agent conversations and settings that you and your workspace put into the Service.
 
-1.3 **Billing information** - The billing contact, billing address, tax ID and the plan of a workspace. Payment cards are entered with our payment processor, Stripe; we never receive the full card number.
+1.3 **Billing information** - The billing contact, billing address, tax ID and the plan of a workspace. Payment cards are entered with our payment processor; we never receive the full card number.
 
 1.4 **Usage and technical information** - Sign-in times, IP address, browser type, the actions taken in a workspace (in its audit log), runtime hours, and model usage and costs. Our server logs exclude message content, prompts and secrets.
 
@@ -26,7 +26,7 @@ We do not sell your personal information, we do not share it for cross-context b
 
 2.1 **To provide the Service** - Run workspaces, chats and agents, sign you in, and send the emails the Service needs (sign-in codes, invitations, billing notices).
 
-2.2 **To bill** - Charge for paid plans, compute taxes and keep accounting records.
+2.2 **To bill** - Charge for paid plans, compute taxes, keep accounting records, and answer payment disputes and chargebacks.
 
 2.3 **To keep it secure** - Prevent abuse and fraud, enforce limits, and investigate incidents.
 
@@ -41,7 +41,7 @@ We do not sell your personal information, we do not share it for cross-context b
 3.2 **Service providers** - We use these providers, bound by contract to use the data only for us:
 
 - Google Cloud: hosting and database (United States);
-- Stripe: payments and tax;
+- our payment processor: payments, tax and payment disputes;
 - Resend: transactional email;
 - Cloudflare: DNS and the spyria.dev website.
 
@@ -63,7 +63,7 @@ We do not sell your personal information, we do not share it for cross-context b
 
 5.3 **Billing records** - Kept as long as tax and accounting law requires.
 
-5.4 **Logs** - Kept for up to 30 days, longer only when needed to investigate an incident.
+5.4 **Logs** - Server logs are kept for up to 90 days, longer only when needed to investigate an incident or meet a legal obligation. A workspace's audit log is kept while the workspace exists, unless its Admins set a shorter period.
 
 ## 6. SECURITY
 
@@ -83,7 +83,7 @@ We do not sell your personal information, we do not share it for cross-context b
 - limit the use of sensitive personal information (we use it only as permitted);
 - not be discriminated against for using these rights.
 
-7.3 **How to use them** - Email [privacy@spyria.dev]. We verify your request by confirming it from the email address of your account. An authorized agent can make a request for you with your signed permission. We answer within 45 days.
+7.3 **How to use them** - Email camil@spyria.dev. We verify your request by confirming it from the email address of your account. An authorized agent can make a request for you with your signed permission. We answer within 45 days.
 
 7.4 **Workspace content** - For content a workspace controls, we forward your request to that workspace's organization and help it answer.
 
@@ -91,13 +91,13 @@ We do not sell your personal information, we do not share it for cross-context b
 
 ## 8. USERS IN THE EEA, THE UK AND SWITZERLAND
 
-8.1 **Controller** - For the information in section 1.1, 1.3 to 1.6, the controller is [LEGAL ENTITY NAME]. For workspace content, the workspace's organization is the controller and we are its processor.
+8.1 **Controller** - For the information in section 1.1, 1.3 to 1.6, the controller is Ellundril LLC. For workspace content, the workspace's organization is the controller and we are its processor.
 
 8.2 **Legal bases** - We process your information to perform our contract with you (providing the Service), for our legitimate interests (security, abuse prevention, improving the Service), to comply with the law (billing records), and with your consent where we ask for it.
 
 8.3 **Transfers** - Your information is processed in the United States. We rely on the European Commission's Standard Contractual Clauses, and their UK and Swiss equivalents, for these transfers.
 
-8.4 **Your rights** - You can access, correct, delete, restrict or object to the processing of your information, and receive it in a portable format, by emailing [privacy@spyria.dev]. You can also complain to your data protection authority.
+8.4 **Your rights** - You can access, correct, delete, restrict or object to the processing of your information, and receive it in a portable format, by emailing camil@spyria.dev. You can also complain to your data protection authority.
 
 8.5 **Data processing agreement** - Paying customers can ask for our data processing agreement.
 
@@ -111,4 +111,4 @@ We do not sell your personal information, we do not share it for cross-context b
 
 ## 11. CONTACT
 
-11.1 **Contact** - [LEGAL ENTITY NAME], [REGISTERED ADDRESS], [privacy@spyria.dev].
+11.1 **Contact** - Ellundril LLC, camil@spyria.dev.

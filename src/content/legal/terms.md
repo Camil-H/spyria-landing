@@ -1,8 +1,8 @@
 # Spyria: Terms of Service
 
-Effective date: [DATE]
+Effective date: December 24, 2026
 
-These Terms of Service ("Terms") govern your access to and use of Spyria, the hosted AI workspace at app.spyria.dev, and the website spyria.dev (together, the "Service"). The Service is provided by [LEGAL ENTITY NAME], [REGISTERED ADDRESS] ("Spyria", "we", "us" or "our").
+These Terms of Service ("Terms") govern your access to and use of Spyria, the hosted AI workspace at app.spyria.dev, and the website spyria.dev (together, the "Service"). The Service is provided by Ellundril LLC ("Spyria", "we", "us" or "our").
 
 By creating an account or a workspace, or by using the Service, you agree to these Terms. If you use the Service on behalf of an organization, you agree to them for that organization. If you do not agree, do not use the Service.
 
@@ -36,25 +36,27 @@ By creating an account or a workspace, or by using the Service, you agree to the
 
 ## 4. FEES AND PAYMENT
 
-4.1 **Team plan** - The Team plan is billed per seat, monthly or yearly, in advance, through our payment processor Stripe. Prices are shown on spyria.dev/pricing and at checkout.
+4.1 **Team plan** - The Team plan is billed per seat, monthly or yearly, in advance, through our payment processor. Prices are shown on spyria.dev/pricing and at checkout.
 
-4.2 **Trial** - The Team plan starts with a 7-day free trial and requires a payment card. Unless you cancel before the trial ends, your subscription starts and your card is charged.
+4.2 **Trial** - The Team plan may start with a free trial. Its length, and whether a payment method is needed, are shown before you start it. Unless you cancel before the trial ends, your subscription starts and you are charged.
 
 4.3 **Seats** - A seat is added when someone joins the workspace and no paid seat is free. Added seats are charged at once, in proportion to the time left in the current period.
 
 4.4 **Runtime hours** - The Team plan includes runtime hours each month. Hours beyond them are billed monthly at the hourly prices shown in the Service, up to the spending limit your Admin sets.
 
-4.5 **Taxes** - Prices exclude taxes. We add the taxes that apply where you are, computed by Stripe.
+4.5 **Taxes** - Prices exclude taxes. We add the taxes that apply where you are, computed by our payment processor.
 
-4.6 **Failed payments** - If a payment fails, you have 72 hours to update your payment method. After that, the workspace moves to the Starter plan and loses the features of the Team plan.
+4.6 **Failed payments** - If a payment fails, you have a grace period, shown in the Service, to update your payment method. After that, the workspace moves to the Starter plan and loses the features of the Team plan.
 
 4.7 **Cancellation and refunds** - You can cancel at any time from the billing portal. Cancellation takes effect at the end of the current period. Fees already paid are not refunded, except where the law requires it.
+
+4.8 **Disputes and chargebacks** - If you think a charge is wrong, contact us first: we will look into it and correct any error. If you dispute a charge with your bank or card issuer instead, we may share the records of your account, workspace, subscription and usage with our payment processor and the card issuer to answer the dispute, and suspend the workspace's paid features while the dispute is open. If the dispute is decided in our favour, or you dispute a charge you had authorized, you remain liable for the disputed amount and for the dispute fees charged to us.
 
 ## 5. YOUR CONTENT
 
 5.1 **Ownership** - Messages, files, code and other material you or your workspace put into the Service, and what agents produce for you ("Your Content"), belong to you or your organization.
 
-5.2 **Our licence to operate** - You allow us to host, copy, process and transmit Your Content only as needed to provide, secure and support the Service. We do not use Your Content to train AI models.
+5.2 **Our licence to operate** - You allow us to host, copy, process and transmit Your Content only as needed to provide, secure and support the Service.
 
 5.3 **Your responsibility** - You are responsible for Your Content and for having the rights to use it in the Service.
 
@@ -120,9 +122,19 @@ By creating an account or a workspace, or by using the Service, you agree to the
 
 ## 14. GOVERNING LAW AND DISPUTES
 
-14.1 **Law** - These Terms are governed by the laws of [JURISDICTION], without regard to its conflict-of-laws rules.
+14.1 **Law** - These Terms are governed by the laws of the State of New York and the federal laws of the United States, without regard to conflict-of-laws rules.
 
-14.2 **Courts** - Disputes go to the courts of [VENUE], unless the law of your country of residence gives you the right to go to your local courts.
+14.2 **Informal resolution** - Before starting a claim, the party with the claim will send the other a written description of it, and both will try in good faith to resolve it within 30 days.
+
+14.3 **Arbitration** - Any dispute that is not resolved that way is settled by binding arbitration administered by the American Arbitration Association under its Commercial Arbitration Rules, or its Consumer Arbitration Rules where they apply, before a single arbitrator. The arbitration may take place by videoconference or on written submissions. Judgment on the award may be entered in any court of competent jurisdiction.
+
+14.4 **Exceptions** - Either party may bring an individual claim in small claims court, and either party may ask a court of competent jurisdiction for an injunction to protect its intellectual property or to stop a breach of section 7.
+
+14.5 **No class actions** - Disputes are resolved only on an individual basis. Neither party may bring or take part in a class, collective or representative action or arbitration. If this section 14.5 is found unenforceable for a claim, section 14.3 does not apply to that claim, which then goes to a court of competent jurisdiction.
+
+14.6 **Opting out** - You may opt out of arbitration by emailing us within 30 days of first accepting these Terms. Your disputes then go to a court of competent jurisdiction.
+
+14.7 **Local law** - If you live in a country whose law gives you the right to bring a claim in your local courts, or makes this section unenforceable against you, nothing here takes that right away.
 
 ## 15. GENERAL
 
@@ -138,4 +150,4 @@ By creating an account or a workspace, or by using the Service, you agree to the
 
 ## 16. CONTACT
 
-16.1 **Contact** - Questions about these Terms: [legal@spyria.dev].
+16.1 **Contact** - Questions about these Terms: camil@spyria.dev.
