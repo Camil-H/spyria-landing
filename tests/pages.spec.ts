@@ -107,6 +107,15 @@ test('As a visitor, I reach the Terms of Service and the Privacy Policy from the
   await expect(page.getByRole('heading', { level: 2, name: '7. YOUR CALIFORNIA PRIVACY RIGHTS' })).toBeVisible()
 })
 
+test('As Microsoft Entra, I find the app registration that spyria.dev publishes, as JSON', async ({ page }) => {
+  const response = await page.request.get('/.well-known/microsoft-identity-association.json')
+  expect(response.status()).toBe(200)
+  expect(response.headers()['content-type']).toContain('application/json')
+  expect(await response.json()).toEqual({
+    associatedApplications: [{ applicationId: 'a78cafc1-53b6-4c62-a75b-9702a286d135' }],
+  })
+})
+
 test('As a visitor on any browser, the site serves its icon as ICO, PNG and SVG', async ({ page }) => {
   for (const [path, contentType] of [
     ['/favicon.ico', /image\/(x-icon|vnd\.microsoft\.icon)/],
