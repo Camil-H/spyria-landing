@@ -94,7 +94,7 @@ By creating an account or a workspace, or by using the Service, you agree to the
 
 ## 9. INTELLECTUAL PROPERTY
 
-9.1 **Ours** - The Service, its software and its brand belong to us and our licensors. These Terms give you no right to them beyond using the Service. The Spyria source code is also available under its own licence, which governs its use outside the Service.
+9.1 **Ours** - The Service, its software and its brand belong to us and our licensors. These Terms give you no right to them beyond using the Service.
 
 9.2 **Feedback** - If you send us suggestions, we may use them without any obligation to you.
 
