@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from 'astro:content'
+import Page from '../layouts/Page.astro'
+
+const descriptions: Record<string, string> = {
+  terms: 'The terms that govern the use of Spyria at app.spyria.dev and of the spyria.dev website.',
+  privacy: 'How Spyria collects, uses and shares personal information, and the rights you have over it.',
+}
+
+export async function getStaticPaths() {
+  const entries = await getCollection('legal')
+  return entries.map((entry) => ({ params: { legal: entry.id }, props: { entry } }))
+}
+
+const { entry } = Astro.props
+const { Content, headings } = await render(entry)
+const title = headings.find(({ depth }) => depth === 1)?.text ?? entry.id
+---
+
+<Page title={title} description={descriptions[entry.id] ?? title}>
+  <article class="docs-prose pt-12 sm:pt-16">
+    <Content />
+  </article>
+</Page>

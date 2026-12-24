@@ -5,4 +5,7 @@ export const collections = {
   docs: defineCollection({
     loader: glob({ pattern: '**/*.md', base: './src/content/docs', generateId: ({ entry }) => entry }),
   }),
+  legal: defineCollection({
+    loader: glob({ pattern: '*.md', base: './src/content/legal' }),
+  }),
 }

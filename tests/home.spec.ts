@@ -219,3 +219,12 @@ test('As an engineering lead on Home, I follow "See pricing" to the plans and fi
   await expect(page).toHaveURL(/\/pricing$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pricing')
 })
+
+test('As an engineering lead on Home, I can start a workspace from the hero or see the plans first', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const hero = page.getByRole('region', { name: 'Everyone works with agents. Rarely together.' })
+  await expect(hero.getByRole('link', { name: 'Start now' })).toHaveAttribute('href', 'https://app.spyria.dev/start')
+  await expect(hero.getByRole('link', { name: 'See pricing' })).toHaveAttribute('href', '/pricing')
+})
