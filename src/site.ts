@@ -11,6 +11,7 @@ export const legalLinks = [
 ]
 
 export const appLinks = {
+  open: 'https://app.spyria.dev',
   start: 'https://app.spyria.dev/start',
   startTeamTrial: 'https://app.spyria.dev/start?plan=team',
   contact: 'mailto:camil@spyria.dev',

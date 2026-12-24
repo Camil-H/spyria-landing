@@ -124,6 +124,15 @@ test('As a visitor on any browser, the site serves its icon as ICO, PNG and SVG'
   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', '/apple-touch-icon.png')
 })
 
+test('As a member, I open the app from the header of every page', async ({ page }) => {
+  for (const path of ['/', '/pricing', '/terms']) {
+    await page.goto(path)
+    await expect(
+      page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Open App' }),
+    ).toHaveAttribute('href', 'https://app.spyria.dev')
+  }
+})
+
 test('As a visitor, I find no link to the source code or the license in the header and footer', async ({ page }) => {
   await page.goto('/')
   await expect(
