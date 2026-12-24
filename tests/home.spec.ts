@@ -209,22 +209,26 @@ test('As a visitor, Home runs within its Content-Security-Policy', async ({ page
   expect(await page.evaluate(() => (window as unknown as { cspViolations: string[] }).cspViolations)).toEqual([])
 })
 
-test('As an engineering lead on Home, I follow "See pricing" to the plans and find no source licence or self-hosting claim', async ({
+test('As an engineering lead on Home, I follow "Get Started Now" to the plans and find no source licence or self-hosting claim', async ({
   page,
 }) => {
   await page.goto('/')
   await expect(page.getByRole('main')).not.toContainText(/Business Source License|source available|self-hosted/i)
   await expect(page.getByRole('main')).toContainText('on your own servers, is part of the Enterprise plan.')
-  await page.getByRole('link', { name: 'See pricing' }).click()
+  await page.getByRole('link', { name: 'Get Started Now' }).click()
   await expect(page).toHaveURL(/\/pricing$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pricing')
 })
 
-test('As an engineering lead on Home, I can start a workspace from the hero or see the plans first', async ({
+test('As an engineering lead on Home, the hero has one call to action, which takes me to the plans', async ({
   page,
 }) => {
   await page.goto('/')
   const hero = page.getByRole('region', { name: 'Everyone works with agents. Rarely together.' })
-  await expect(hero.getByRole('link', { name: 'Start now' })).toHaveAttribute('href', 'https://app.spyria.dev/start')
-  await expect(hero.getByRole('link', { name: 'See pricing' })).toHaveAttribute('href', '/pricing')
+  await expect(hero.getByRole('link')).toHaveCount(1)
+  await expect(hero.getByRole('link', { name: 'Get Started Now' })).toHaveAttribute('href', '/pricing')
+  await expect(page.getByRole('main').getByRole('link', { name: 'Start a workspace now' })).toHaveAttribute(
+    'href',
+    'https://app.spyria.dev/start',
+  )
 })
