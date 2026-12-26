@@ -13,7 +13,7 @@ A dev chat is an AI chat on a GitHub repository: the agent works in a clone in t
 
 ## Runtime setup
 
-An admin can set a setup command per repository in **Workspace settings > Runtimes > Setup commands**, for example `sh .spyria/setup.sh`. It runs after the clone, before the agent starts, and again at every restart, so make it safe to run twice. To start new dev chats on the default branch at once, a repository can keep up to 5 runtimes ready, with setup already run. Every member can read the command, and chats on the repository share what setup writes to disk, so keep secrets out of both.
+A setup command is a convenient way to install the libraries and tools the agent needs before it starts working. An admin can set one per repository in **Workspace settings > Runtimes > Setup commands**, for example `sh .spyria/setup.sh`. It runs after the clone and again at every restart, so make it safe to run twice. To start new dev chats on the default branch at once, a repository can keep up to 5 runtimes ready, with setup already run. Every member can read the command, and chats on the repository share what setup writes to disk, so keep secrets out of both.
 
 ## Fork into my session
 
