@@ -24,11 +24,9 @@ test('As a reader, I find Docs in the navigation of every page and it marks ever
   }
 })
 
-test('As an operator, I fetch /install and get the shell script as plain text', async ({ request }) => {
-  const response = await request.get('/install')
-  expect(response.status()).toBe(200)
-  expect(response.headers()['content-type']).toBe('text/plain; charset=utf-8')
-  expect((await response.text()).startsWith('#!/bin/sh\n')).toBe(true)
+test('As someone running an old install command, /install answers 404, so nothing runs', async ({ request }) => {
+  const response = await request.get('/install', { maxRedirects: 0 })
+  expect(response.status()).toBe(404)
 })
 
 test('As a workspace member, I find only the Using Spyria pages in the sidebar and open Agents from it', async ({
