@@ -4,7 +4,7 @@ Instructions for anyone changing this repository: coding agents and people. Read
 
 ## What this is
 
-The public site of Spyria at `spyria.dev`: Home, Pricing at `/pricing`, the docs (the Using Spyria pages under `/docs/…`), and the install script at `/install`. The docs pages are written here, in `src/content/docs/`; the site links nowhere into the product's source.
+The public site of Spyria at `spyria.dev`: Home, Pricing at `/pricing` and the docs (the Using Spyria pages under `/docs/…`). The docs pages are written here, in `src/content/docs/`; the site links nowhere into the product's source.
 
 Stack: Astro (static output), Tailwind v4, Bun for scripts and the lockfile, Cloudflare Workers static assets (`wrangler.jsonc` serves `dist/`). Design rules: [.agents/skills/site-design/SKILL.md](.agents/skills/site-design/SKILL.md).
 
@@ -41,7 +41,7 @@ bun run og              # redraw the social card public/og/home.png with Playwri
 - `src/docs/` turns those files into pages: the sidebar lists the section, links between published pages become site links (a relative link to anything else fails the build), Mermaid diagrams become inline SVG at build time, code colours are classes (the Content-Security-Policy allows no inline style). Each page shows its last-changed date from this repository's git history and has a Markdown twin at its path with `.md`.
 - The install and run guides are not published: self-hosting is part of the Enterprise plan, and old `/docs/install` links redirect to `/pricing` (`public/_redirects`).
 - `/pricing` is `src/pages/pricing.astro`, written from the product decision on plans and billing; keep its prices equal to the Stripe prices by hand.
-- `src/pages/install.ts` serves `src/install.sh`, a copy of the product's `deploy/install.sh`, at `/install` as plain text, until self-serve installs replace it. Update the copy by hand when the product's script changes.
+- There is no public install script: people start from the app's self-serve sign-up. `/install` answers 404 rather than redirecting, so an old `curl … | sh` command fails instead of running a web page.
 
 ## Tests
 
